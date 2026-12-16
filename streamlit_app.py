@@ -4,7 +4,7 @@ import plotly.express as px
 import streamlit as st
 
 # ---------------------------------------------------------
-# PAGE CONFIG & CLEAN BOTANICAL STYLING
+# PAGE CONFIG & NATURAL BOTANICAL STYLING
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Green Bond & Carbon Tracker | Mohamed Aouel",
@@ -21,16 +21,9 @@ st.markdown("""
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* Subtle, slow-breathing botanical background */
-    @keyframes gentleBreeze {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
+    /* Warm stone & soft sage background */
     [data-testid="stAppViewContainer"] {
-        background: linear-gradient(120deg, #F3F7F1 0%, #E7F1E9 50%, #F4F8F2 100%);
-        background-size: 200% 200%;
-        animation: gentleBreeze 18s ease infinite;
+        background: linear-gradient(180deg, #FAF9F5 0%, #F1F4EE 100%);
     }
 
     .block-container {
@@ -39,23 +32,23 @@ st.markdown("""
         max-width: 1380px;
     }
 
-    /* Botanical Hero Banner */
+    /* Muted Olive-Pine Hero Banner (Zero neon) */
     .hero-card {
-        background: linear-gradient(125deg, #133325 0%, #1B4332 55%, #2D6A4F 100%);
+        background: linear-gradient(125deg, #28362B 0%, #344E41 55%, #3A5A40 100%);
         padding: 1.5rem 2rem;
-        border-radius: 16px;
+        border-radius: 14px;
         color: #FFFFFF;
-        box-shadow: 0 8px 22px rgba(19, 51, 37, 0.14);
+        box-shadow: 0 6px 18px rgba(40, 54, 43, 0.12);
         margin-bottom: 0.9rem;
     }
     .hero-badge {
         display: inline-block;
-        background: rgba(183, 228, 199, 0.18);
-        color: #B7E4C7;
-        border: 1px solid rgba(183, 228, 199, 0.35);
+        background: rgba(218, 215, 205, 0.16);
+        color: #DAD7CD;
+        border: 1px solid rgba(218, 215, 205, 0.32);
         padding: 3px 11px;
         border-radius: 999px;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -70,50 +63,50 @@ st.markdown("""
     }
     .hero-sub {
         font-size: 0.93rem;
-        color: #D8F3DC;
+        color: #E5E8E0;
         margin: 0;
     }
 
-    /* Clean KPI Cards */
+    /* Clean Ivory KPI Cards */
     div[data-testid="stMetric"] {
         background-color: #FFFFFF;
-        border: 1px solid #CFE2D1;
-        border-left: 5px solid #2D6A4F;
+        border: 1px solid #DCE1D8;
+        border-left: 4px solid #3A5A40;
         padding: 14px 18px;
-        border-radius: 12px;
-        box-shadow: 0 3px 10px rgba(27, 67, 50, 0.05);
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(40, 54, 43, 0.04);
     }
     div[data-testid="stMetricLabel"] {
-        font-size: 0.8rem;
-        color: #3A5A40;
+        font-size: 0.78rem;
+        color: #526356;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.03em;
     }
     div[data-testid="stMetricValue"] {
         font-size: 1.6rem;
-        color: #1B4332;
+        color: #28362B;
         font-weight: 800;
     }
 
-    /* Clean Pill Tabs */
+    /* Clean Neutral Tabs */
     div[data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: #E3EDE5;
-        padding: 6px;
-        border-radius: 12px;
+        background-color: #E8ECE4;
+        padding: 5px;
+        border-radius: 10px;
         margin-bottom: 0.75rem;
     }
     button[data-baseweb="tab"] {
         background-color: transparent;
         border-radius: 8px;
         padding: 8px 18px;
-        color: #1B4332;
+        color: #344E41;
         font-weight: 600;
         border: none !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        background-color: #1B4332 !important;
+        background-color: #344E41 !important;
         color: #FFFFFF !important;
     }
 </style>
@@ -150,25 +143,25 @@ TEXT = {
                 "label": "Cumulative Green Bond Issuance ($B)",
                 "unit": "$B",
                 "desc": "Total cumulative green bond volume issued across all tracked years (best estimate across IMF & World Bank).",
-                "scale": ["#D8F3DC", "#95D5B2", "#52B788", "#2D6A4F", "#1B4332"],
+                "scale": ["#E6ECE3", "#A3B18A", "#588157", "#3A5A40", "#28362B"],
             },
             "y2024": {
                 "label": "2024 Green Bond Issuance ($B)",
                 "unit": "$B",
                 "desc": "Annual green bond issuance recorded in 2024.",
-                "scale": ["#D1FAE5", "#6EE7B7", "#10B981", "#047857", "#064E3B"],
+                "scale": ["#E4ECE9", "#94B4A4", "#52796F", "#354F52", "#2F3E46"],
             },
             "sov": {
                 "label": "Sovereign Share of Green Bonds (%)",
                 "unit": "%",
                 "desc": "Percentage of a country's cumulative green bonds issued directly by the sovereign government.",
-                "scale": ["#ECFCCB", "#BEF264", "#84CC16", "#4D7C0F", "#1A2E05"],
+                "scale": ["#EDEFE6", "#B7C19B", "#7F915B", "#55643A", "#333D22"],
             },
             "cfbl": {
                 "label": "Bank Loan Carbon Intensity (tCO2e / $M)",
                 "unit": "tCO2e/$M",
                 "desc": "IMF Carbon Footprint of Bank Loans (CFBL) — emissions intensity of domestic bank lending portfolios.",
-                "scale": ["#FEF3C7", "#FBBF24", "#D97706", "#9A3412", "#451A03"],
+                "scale": ["#F5EBE0", "#D5BDAF", "#B08968", "#7F5539", "#4A2C18"],
             },
         },
         "hover_cumul": "Cumulative Issuance",
@@ -233,25 +226,25 @@ TEXT = {
                 "label": "Émissions Cumulées d'Obligations Vertes (Mds $)",
                 "unit": "Mds $",
                 "desc": "Volume total cumulé d'obligations vertes émises sur l'ensemble de la période suivie (meilleure estimation FMI & Banque Mondiale).",
-                "scale": ["#D8F3DC", "#95D5B2", "#52B788", "#2D6A4F", "#1B4332"],
+                "scale": ["#E6ECE3", "#A3B18A", "#588157", "#3A5A40", "#28362B"],
             },
             "y2024": {
                 "label": "Émissions d'Obligations Vertes en 2024 (Mds $)",
                 "unit": "Mds $",
                 "desc": "Volume annuel d'obligations vertes enregistrées en 2024.",
-                "scale": ["#D1FAE5", "#6EE7B7", "#10B981", "#047857", "#064E3B"],
+                "scale": ["#E4ECE9", "#94B4A4", "#52796F", "#354F52", "#2F3E46"],
             },
             "sov": {
                 "label": "Part Souveraine des Obligations Vertes (%)",
                 "unit": "%",
                 "desc": "Part des obligations vertes cumulées d'un pays émises directement par l'État souverain.",
-                "scale": ["#ECFCCB", "#BEF264", "#84CC16", "#4D7C0F", "#1A2E05"],
+                "scale": ["#EDEFE6", "#B7C19B", "#7F915B", "#55643A", "#333D22"],
             },
             "cfbl": {
                 "label": "Intensité Carbone des Prêts Bancaires (tCO2e / M$)",
                 "unit": "tCO2e/M$",
                 "desc": "Empreinte carbone des prêts bancaires du FMI (CFBL) — intensité d'émissions des portefeuilles de crédit nationaux.",
-                "scale": ["#FEF3C7", "#FBBF24", "#D97706", "#9A3412", "#451A03"],
+                "scale": ["#F5EBE0", "#D5BDAF", "#B08968", "#7F5539", "#4A2C18"],
             },
         },
         "hover_cumul": "Émissions cumulées",
@@ -416,8 +409,8 @@ with tab_map:
             projection="orthographic",
         )
         fig_globe.update_traces(
-            marker_line_color="#52796F",
-            marker_line_width=0.65,
+            marker_line_color="#6B7C70",
+            marker_line_width=0.6,
             hovertemplate=(
                 "<b>%{hovertext}</b><br>"
                 f"{meta['label']}: <b>%{{z:,.2f}}</b><br>"
@@ -431,17 +424,17 @@ with tab_map:
             projection_rotation=dict(lon=lon_center, lat=lat_center, roll=0),
             showframe=False,
             showcoastlines=True,
-            coastlinecolor="#40916C",
-            coastlinewidth=0.75,
+            coastlinecolor="#6B7C70",
+            coastlinewidth=0.7,
             showocean=True,
-            oceancolor="#DDF0EA",
+            oceancolor="#DCE6EA",
             showland=True,
-            landcolor="#E8F0EA",
+            landcolor="#E8ECE4",
             showcountries=True,
-            countrycolor="#B7CEBA",
+            countrycolor="#C5CCC0",
             countrywidth=0.45,
             showlakes=True,
-            lakecolor="#DDF0EA",
+            lakecolor="#DCE6EA",
         )
         fig_globe.update_layout(
             margin=dict(l=0, r=0, t=5, b=5),
@@ -454,8 +447,8 @@ with tab_map:
                 len=0.58,
                 x=0.01,
                 y=0.5,
-                bgcolor="rgba(255,255,255,0.9)",
-                bordercolor="#C7DEC9",
+                bgcolor="rgba(255,255,255,0.92)",
+                bordercolor="#DCE1D8",
                 borderwidth=1,
             ),
         )
@@ -477,10 +470,10 @@ with tab_map:
         fig_bar.update_layout(
             height=500,
             margin=dict(l=10, r=52, t=42, b=10),
-            paper_bgcolor="rgba(255,255,255,0.7)",
+            paper_bgcolor="#FFFFFF",
             plot_bgcolor="rgba(0,0,0,0)",
             coloraxis_showscale=False,
-            xaxis=dict(showgrid=True, gridcolor="#DCE8DD", title=""),
+            xaxis=dict(showgrid=True, gridcolor="#E5E8E0", title=""),
             yaxis=dict(title=""),
         )
         st.plotly_chart(fig_bar, use_container_width=True, config={"displayModeBar": False})
@@ -525,17 +518,17 @@ with tab_trends:
             y="Green_Issuance_USD_B",
             color="Group",
             color_discrete_sequence=[
-                "#1B4332", "#2D6A4F", "#40916C", "#52B788", "#74C69D", "#95D5B2", "#CBD8CE"
+                "#28362B", "#3A5A40", "#588157", "#7F9E78", "#A3B18A", "#C2C9B4", "#DAD7CD"
             ],
             labels={"Green_Issuance_USD_B": T["ts_y"], "Group": T["ts_issuer"]},
         )
         fig_area.update_layout(
             height=440,
             margin=dict(l=10, r=10, t=15, b=10),
-            paper_bgcolor="rgba(255,255,255,0.7)",
+            paper_bgcolor="#FFFFFF",
             plot_bgcolor="rgba(0,0,0,0)",
             xaxis=dict(dtick=1, showgrid=False),
-            yaxis=dict(gridcolor="#DCE8DD"),
+            yaxis=dict(gridcolor="#E5E8E0"),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
         )
         st.plotly_chart(fig_area, use_container_width=True)
@@ -550,17 +543,17 @@ with tab_trends:
             orientation="h",
             text=top_sec["Total_USD_B"].map(lambda v: f"${v:,.1f}B"),
             color="Total_USD_B",
-            color_continuous_scale=["#74C69D", "#40916C", "#2D6A4F", "#1B4332"],
+            color_continuous_scale=["#A3B18A", "#588157", "#3A5A40", "#28362B"],
             labels={"Total_USD_B": T["sec_x"], "Primary_Sector": ""},
         )
         fig_sec.update_traces(textposition="outside", cliponaxis=False)
         fig_sec.update_layout(
             height=440,
             margin=dict(l=10, r=58, t=15, b=10),
-            paper_bgcolor="rgba(255,255,255,0.7)",
+            paper_bgcolor="#FFFFFF",
             plot_bgcolor="rgba(0,0,0,0)",
             coloraxis_showscale=False,
-            xaxis=dict(gridcolor="#DCE8DD"),
+            xaxis=dict(gridcolor="#E5E8E0"),
         )
         st.plotly_chart(fig_sec, use_container_width=True)
 
@@ -579,7 +572,7 @@ with tab_carbon:
         size="Green_Cumulative_USD_B",
         color="CFBL_Trend",
         text="Country",
-        color_continuous_scale=["#1B4332", "#74C69D", "#FBBF24", "#B45309"],
+        color_continuous_scale=["#3A5A40", "#A3B18A", "#D4A373", "#9C6644"],
         labels={
             "CFBL_2018": T["ov_x"],
             "Green_Cumulative_USD_B": T["ov_y"],
@@ -587,12 +580,12 @@ with tab_carbon:
         },
         height=460,
     )
-    fig_scat.update_traces(textposition="top center", marker=dict(line=dict(width=1, color="#1B4332")))
+    fig_scat.update_traces(textposition="top center", marker=dict(line=dict(width=1, color="#28362B")))
     fig_scat.update_layout(
-        paper_bgcolor="rgba(255,255,255,0.7)",
+        paper_bgcolor="#FFFFFF",
         plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(gridcolor="#DCE8DD"),
-        yaxis=dict(gridcolor="#DCE8DD"),
+        xaxis=dict(gridcolor="#E5E8E0"),
+        yaxis=dict(gridcolor="#E5E8E0"),
     )
     st.plotly_chart(fig_scat, use_container_width=True)
 
@@ -609,10 +602,10 @@ st.markdown(
     <div style="
         margin-top: 2.5rem;
         padding-top: 0.9rem;
-        border-top: 1px solid #C7DEC9;
+        border-top: 1px solid #DCE1D8;
         text-align: center;
         font-size: 0.78rem;
-        color: #52796F;
+        color: #526356;
         letter-spacing: 0.02em;
     ">
         {T['footer']}
