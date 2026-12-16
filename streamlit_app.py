@@ -21,8 +21,8 @@ st.markdown("""
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .block-container {
-        padding-top: 1.1rem;
-        padding-bottom: 2rem;
+        padding-top: 2.6rem;
+        padding-bottom: 2.2rem;
         max-width: 1400px;
     }
 
@@ -34,7 +34,7 @@ st.markdown("""
         color: #FFFFFF;
         box-shadow: 0 10px 26px rgba(13, 43, 31, 0.16);
         border: 1px solid rgba(149, 213, 178, 0.25);
-        margin-bottom: 1.1rem;
+        margin-bottom: 0.9rem;
     }
     .hero-badge {
         display: inline-block;
@@ -111,15 +111,6 @@ st.markdown("""
         background-color: #1B4332 !important;
         color: #FFFFFF !important;
         box-shadow: 0 2px 6px rgba(27, 67, 50, 0.22);
-    }
-
-    /* Spotlight Panel */
-    .spotlight-box {
-        background: #FFFFFF;
-        border: 1px solid #C7DEC9;
-        border-radius: 12px;
-        padding: 14px 18px;
-        margin-top: 0.5rem;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -316,19 +307,12 @@ def load_data():
 df_map, df_ts, df_sector, df_overlap = load_data()
 
 # ---------------------------------------------------------
-# TOP BAR: CLEAN PILL LANGUAGE SWITCHER + BOTANICAL HERO
+# LANGUAGE STATE + BOTANICAL HERO BANNER + CLEAR TOGGLE BAR
 # ---------------------------------------------------------
-_, lang_col = st.columns([6.2, 1])
-with lang_col:
-    lang_choice = st.segmented_control(
-        "Lang",
-        options=["EN", "FR"],
-        default="EN",
-        selection_mode="single",
-        label_visibility="collapsed",
-    ) or "EN"
+if "lang" not in st.session_state:
+    st.session_state["lang"] = "EN"
 
-T = TEXT[lang_choice]
+T = TEXT[st.session_state["lang"]]
 
 st.markdown(
     f"""
@@ -340,6 +324,21 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+_, lang_col = st.columns([4.4, 1.4], vertical_alignment="center")
+with lang_col:
+    chosen_lang = st.segmented_control(
+        "Language / Langue",
+        options=["EN", "FR"],
+        default=st.session_state["lang"],
+        format_func=lambda x: "🇬🇧 English" if x == "EN" else "🇫🇷 Français",
+        selection_mode="single",
+        label_visibility="collapsed",
+        key="lang_selector",
+    )
+    if chosen_lang and chosen_lang != st.session_state["lang"]:
+        st.session_state["lang"] = chosen_lang
+        st.rerun()
 
 # ---------------------------------------------------------
 # KPI RIBBON
