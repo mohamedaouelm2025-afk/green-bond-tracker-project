@@ -8,7 +8,7 @@ import streamlit as st
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Green Bond & Carbon Tracker | Mohamed Aouel",
-    page_icon="🌿",
+    page_icon="\U0001F33F",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -116,7 +116,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# BILINGUAL DICTIONARY (EN / FR)
+# BILINGUAL DICTIONARY (EN / FR) - SAFE UNICODE ESCAPES
 # ---------------------------------------------------------
 TEXT = {
     "EN": {
@@ -128,18 +128,18 @@ TEXT = {
         "kpi_cbi": "CBI-Certified Volume",
         "kpi_countries": "Active Issuing Economies",
         "tabs": [
-            "🌍 Interactive 3D Earth",
-            "📈 Historical Growth & Sectors",
-            "⚖️ Carbon Intensity vs. Green Bonds",
+            "\U0001F30D Interactive 3D Earth",
+            "\U0001F4C8 Historical Growth & Sectors",
+            "\u2696\uFE0F Carbon Intensity vs. Green Bonds",
         ],
         "indicator_label": "Global Indicator",
         "camera_label": "Rotate Earth Focus",
         "globe_hint": "Drag the globe to spin in 3D • Scroll to zoom • Hover any country for details",
         "views": {
-            "americas": ("🌎 Americas & Atlantic", -45, 18),
-            "europe": ("🌍 Europe & Mediterranean", 15, 46),
-            "asia": ("🌏 Asia-Pacific", 105, 22),
-            "mea": ("🌍 Middle East & Africa", 28, 5),
+            "americas": ("\U0001F30E Americas & Atlantic", -45, 18),
+            "europe": ("\U0001F30D Europe & Mediterranean", 15, 46),
+            "asia": ("\U0001F30F Asia-Pacific", 105, 22),
+            "mea": ("\U0001F30D Middle East & Africa", 28, 5),
         },
         "metrics": {
             "cumul": {
@@ -172,7 +172,7 @@ TEXT = {
         "hover_sov": "Sovereign Share",
         "hover_sources": "Sources",
         "top12": "Top 12 Economies",
-        "spotlight_label": "🔎 Country Spotlight — Inspect a single economy:",
+        "spotlight_label": "\U0001F50E Country Spotlight — Inspect a single economy:",
         "spot_cumul": "Cumulative Green Bonds",
         "spot_2024": "2024 Issuance",
         "spot_sov": "Sovereign Share",
@@ -211,12 +211,21 @@ TEXT = {
         "kpi_cbi": "Volume Certifié CBI",
         "kpi_countries": "Économies Émettrices Actives",
         "tabs": [
-            "🌍 Globe Terrestre 3D Interactif",
-            "📈 Croissance & Secteurs",
-            "⚖️ Intensité Carbone vs Obligations Vertes",
+            "\U0001F30D Globe Terrestre 3D Interactif",
+            "\U0001F4C8 Croissance & Secteurs",
+            "\u2696\uFE0F Intensité Carbone vs Obligations Vertes",
         ],
         "indicator_label": "Indicateur Mondial",
         "camera_label": "Orienter le Globe",
         "globe_hint": "Faites glisser le globe pour le faire tourner en 3D • Zoomez à la molette • Survolez un pays",
         "views": {
-            "europe": ("🌍
+            "europe": ("\U0001F30D Europe & Méditerranée", 15, 46),
+            "americas": ("\U0001F30E Amériques & Atlantique", -45, 18),
+            "asia": ("\U0001F30F Asie-Pacifique", 105, 22),
+            "mea": ("\U0001F30D Moyen-Orient & Afrique", 28, 5),
+        },
+        "metrics": {
+            "cumul": {
+                "label": "Émissions Cumulées d'Obligations Vertes (Mds $)",
+                "unit": "Mds $",
+                "desc": "Volume total cumulé d'obligations vertes émises sur l'ensemble de la période suiv
