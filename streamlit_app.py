@@ -4,10 +4,10 @@ import plotly.express as px
 import streamlit as st
 
 # ---------------------------------------------------------
-# PAGE CONFIG & LUSH GREENERY STYLING
+# PAGE CONFIG & LUSH BOTANICAL STYLING
 # ---------------------------------------------------------
 st.set_page_config(
-    page_title="Green Bond & Carbon Tracker | Suivi des Obligations Vertes",
+    page_title="Green Bond & Carbon Tracker | Mohamed Aouel",
     page_icon="🌿",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -15,29 +15,111 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .block-container { padding-top: 1.4rem; padding-bottom: 2.2rem; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .block-container {
+        padding-top: 1.1rem;
+        padding-bottom: 2rem;
+        max-width: 1400px;
+    }
+
+    /* Botanical Hero Banner */
+    .hero-card {
+        background: linear-gradient(125deg, #0D2B1F 0%, #1B4332 52%, #2D6A4F 100%);
+        padding: 1.55rem 2rem;
+        border-radius: 16px;
+        color: #FFFFFF;
+        box-shadow: 0 10px 26px rgba(13, 43, 31, 0.16);
+        border: 1px solid rgba(149, 213, 178, 0.25);
+        margin-bottom: 1.1rem;
+    }
+    .hero-badge {
+        display: inline-block;
+        background: rgba(149, 213, 178, 0.18);
+        color: #B7E4C7;
+        border: 1px solid rgba(183, 228, 199, 0.35);
+        padding: 3px 11px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+    .hero-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin: 0 0 0.35rem 0;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+    .hero-sub {
+        font-size: 0.94rem;
+        color: #D8F3DC;
+        margin: 0;
+        opacity: 0.92;
+    }
+
+    /* Elevated KPI Cards */
     div[data-testid="stMetric"] {
-        background: linear-gradient(135deg, #FFFFFF 0%, #EDF5EE 100%);
+        background: linear-gradient(145deg, #FFFFFF 0%, #EEF6F0 100%);
         border: 1px solid #C7DEC9;
         border-left: 5px solid #2D6A4F;
-        padding: 15px 18px;
-        border-radius: 10px;
-        box-shadow: 0 2px 6px rgba(27, 67, 50, 0.06);
+        padding: 14px 18px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(27, 67, 50, 0.06);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    div[data-testid="stMetricLabel"] { font-size: 0.85rem; color: #3A5A40; font-weight: 600; }
-    div[data-testid="stMetricValue"] { font-size: 1.65rem; color: #1B4332; font-weight: 700; }
-    h1, h2, h3 { color: #1B4332; letter-spacing: -0.02em; }
-    div[data-baseweb="tab-list"] { gap: 8px; }
-    button[data-baseweb="tab"] {
+    div[data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(27, 67, 50, 0.11);
+    }
+    div[data-testid="stMetricLabel"] {
+        font-size: 0.82rem;
+        color: #3A5A40;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+    div[data-testid="stMetricValue"] {
+        font-size: 1.65rem;
+        color: #1B4332;
+        font-weight: 800;
+    }
+
+    /* Clean Pill Tabs */
+    div[data-baseweb="tab-list"] {
+        gap: 8px;
         background-color: #E6EFE8;
-        border-radius: 8px 8px 0 0;
+        padding: 6px;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+    }
+    button[data-baseweb="tab"] {
+        background-color: transparent;
+        border-radius: 8px;
         padding: 8px 18px;
         color: #1B4332;
         font-weight: 600;
+        border: none !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        background-color: #2D6A4F !important;
+        background-color: #1B4332 !important;
         color: #FFFFFF !important;
+        box-shadow: 0 2px 6px rgba(27, 67, 50, 0.22);
+    }
+
+    /* Spotlight Panel */
+    .spotlight-box {
+        background: #FFFFFF;
+        border: 1px solid #C7DEC9;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-top: 0.5rem;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -47,42 +129,51 @@ st.markdown("""
 # ---------------------------------------------------------
 TEXT = {
     "EN": {
+        "badge": "Sustainable Finance Observatory • 114 Economies",
         "title": "Global Green Bond Market & Carbon Footprint Tracker",
-        "subtitle": "Cross-country sustainable debt issuance (IMF, World Bank, CBI) vs. banking carbon intensity across 114 economies",
+        "subtitle": "Interactive 3D geospatial analysis of green debt issuance (IMF, World Bank, CBI) vs. banking sector carbon intensity",
         "kpi_cumul": "Cumulative Green Issuance",
         "kpi_2024": "2024 Annual Issuance",
         "kpi_cbi": "CBI-Certified Volume",
         "kpi_countries": "Active Issuing Economies",
         "tabs": [
-            "🌿 Global Issuance Map",
+            "🌍 Interactive 3D Earth",
             "📈 Historical Growth & Sectors",
             "⚖️ Carbon Intensity vs. Green Bonds",
         ],
-        "indicator_label": "Select Global Indicator",
+        "indicator_label": "Global Indicator",
+        "camera_label": "Rotate Earth Focus",
+        "globe_hint": "Drag the globe to spin in 3D • Scroll to zoom • Hover any country for details",
+        "views": {
+            "americas": ("🌎 Americas & Atlantic", -45, 18),
+            "europe": ("🌍 Europe & Mediterranean", 15, 46),
+            "asia": ("🌏 Asia-Pacific", 105, 22),
+            "mea": ("🌍 Middle East & Africa", 28, 5),
+        },
         "metrics": {
             "cumul": {
                 "label": "Cumulative Green Bond Issuance ($B)",
                 "unit": "$B",
                 "desc": "Total cumulative green bond volume issued across all tracked years (best estimate across IMF & World Bank).",
-                "scale": ["#E8F5E9", "#A5D6A7", "#52B788", "#2D6A4F", "#1B4332"],
+                "scale": ["#D8F3DC", "#95D5B2", "#52B788", "#2D6A4F", "#081C15"],
             },
             "y2024": {
                 "label": "2024 Green Bond Issuance ($B)",
                 "unit": "$B",
                 "desc": "Annual green bond issuance recorded in 2024.",
-                "scale": ["#ECFDF5", "#6EE7B7", "#10B981", "#047857", "#064E3B"],
+                "scale": ["#D1FAE5", "#6EE7B7", "#10B981", "#047857", "#022C22"],
             },
             "sov": {
                 "label": "Sovereign Share of Green Bonds (%)",
                 "unit": "%",
                 "desc": "Percentage of a country's cumulative green bonds issued directly by the sovereign government.",
-                "scale": ["#F1F8E9", "#AED581", "#7CB342", "#558B2F", "#33691E"],
+                "scale": ["#ECFCCB", "#BEF264", "#84CC16", "#4D7C0F", "#1A2E05"],
             },
             "cfbl": {
                 "label": "Bank Loan Carbon Intensity (tCO2e / $M)",
                 "unit": "tCO2e/$M",
                 "desc": "IMF Carbon Footprint of Bank Loans (CFBL) — emissions intensity of domestic bank lending portfolios.",
-                "scale": ["#FFF8E7", "#FCD34D", "#D97706", "#9A3412", "#451A03"],
+                "scale": ["#FEF3C7", "#FBBF24", "#D97706", "#9A3412", "#451A03"],
             },
         },
         "hover_cumul": "Cumulative Issuance",
@@ -90,6 +181,12 @@ TEXT = {
         "hover_sov": "Sovereign Share",
         "hover_sources": "Sources",
         "top12": "Top 12 Economies",
+        "spotlight_label": "🔎 Country Spotlight — Inspect a single economy:",
+        "spot_cumul": "Cumulative Green Bonds",
+        "spot_2024": "2024 Issuance",
+        "spot_sov": "Sovereign Share",
+        "spot_cbi": "CBI Certified",
+        "spot_cfbl": "Bank Carbon Intensity",
         "ts_title": "Global Annual Green Bond Issuance (2012–2024)",
         "ts_y": "Annual Issuance ($B)",
         "ts_issuer": "Issuer",
@@ -112,44 +209,54 @@ TEXT = {
             "CFBL_2018": "Bank Carbon Intensity",
             "Data_Sources": "Sources",
         },
+        "footer": "© 2026 Mohamed Aouel — All rights reserved",
     },
     "FR": {
+        "badge": "Observatoire de la Finance Durable • 114 Économies",
         "title": "Observatoire Mondial des Obligations Vertes & de l'Empreinte Carbone",
-        "subtitle": "Émissions d'obligations durables (FMI, Banque Mondiale, CBI) vs intensité carbone des prêts bancaires dans 114 économies",
+        "subtitle": "Analyse géospatiale 3D des émissions d'obligations vertes (FMI, Banque Mondiale, CBI) vs intensité carbone bancaire",
         "kpi_cumul": "Émissions Vertes Cumulées",
         "kpi_2024": "Émissions Annuelles 2024",
         "kpi_cbi": "Volume Certifié CBI",
         "kpi_countries": "Économies Émettrices Actives",
         "tabs": [
-            "🌿 Carte Mondiale des Émissions",
+            "🌍 Globe Terrestre 3D Interactif",
             "📈 Croissance & Secteurs",
             "⚖️ Intensité Carbone vs Obligations Vertes",
         ],
-        "indicator_label": "Sélectionner un indicateur mondial",
+        "indicator_label": "Indicateur Mondial",
+        "camera_label": "Orienter le Globe",
+        "globe_hint": "Faites glisser le globe pour le faire tourner en 3D • Zoomez à la molette • Survolez un pays",
+        "views": {
+            "europe": ("🌍 Europe & Méditerranée", 15, 46),
+            "americas": ("🌎 Amériques & Atlantique", -45, 18),
+            "asia": ("🌏 Asie-Pacifique", 105, 22),
+            "mea": ("🌍 Moyen-Orient & Afrique", 28, 5),
+        },
         "metrics": {
             "cumul": {
                 "label": "Émissions Cumulées d'Obligations Vertes (Mds $)",
                 "unit": "Mds $",
                 "desc": "Volume total cumulé d'obligations vertes émises sur l'ensemble de la période suivie (meilleure estimation FMI & Banque Mondiale).",
-                "scale": ["#E8F5E9", "#A5D6A7", "#52B788", "#2D6A4F", "#1B4332"],
+                "scale": ["#D8F3DC", "#95D5B2", "#52B788", "#2D6A4F", "#081C15"],
             },
             "y2024": {
                 "label": "Émissions d'Obligations Vertes en 2024 (Mds $)",
                 "unit": "Mds $",
                 "desc": "Volume annuel d'obligations vertes enregistrées en 2024.",
-                "scale": ["#ECFDF5", "#6EE7B7", "#10B981", "#047857", "#064E3B"],
+                "scale": ["#D1FAE5", "#6EE7B7", "#10B981", "#047857", "#022C22"],
             },
             "sov": {
                 "label": "Part Souveraine des Obligations Vertes (%)",
                 "unit": "%",
                 "desc": "Part des obligations vertes cumulées d'un pays émises directement par l'État souverain.",
-                "scale": ["#F1F8E9", "#AED581", "#7CB342", "#558B2F", "#33691E"],
+                "scale": ["#ECFCCB", "#BEF264", "#84CC16", "#4D7C0F", "#1A2E05"],
             },
             "cfbl": {
                 "label": "Intensité Carbone des Prêts Bancaires (tCO2e / M$)",
                 "unit": "tCO2e/M$",
                 "desc": "Empreinte carbone des prêts bancaires du FMI (CFBL) — intensité d'émissions des portefeuilles de crédit nationaux.",
-                "scale": ["#FFF8E7", "#FCD34D", "#D97706", "#9A3412", "#451A03"],
+                "scale": ["#FEF3C7", "#FBBF24", "#D97706", "#9A3412", "#451A03"],
             },
         },
         "hover_cumul": "Émissions cumulées",
@@ -157,6 +264,12 @@ TEXT = {
         "hover_sov": "Part souveraine",
         "hover_sources": "Sources",
         "top12": "Top 12 des Économies",
+        "spotlight_label": "🔎 Focus Pays — Explorer une économie en détail :",
+        "spot_cumul": "Obligations Vertes Cumulées",
+        "spot_2024": "Émissions 2024",
+        "spot_sov": "Part Souveraine",
+        "spot_cbi": "Certifié CBI",
+        "spot_cfbl": "Intensité Carbone Bancaire",
         "ts_title": "Émissions Annuelles Mondiales d'Obligations Vertes (2012–2024)",
         "ts_y": "Émissions Annuelles (Mds $)",
         "ts_issuer": "Émetteur",
@@ -179,6 +292,7 @@ TEXT = {
             "CFBL_2018": "Intensité Carbone Bancaire",
             "Data_Sources": "Sources",
         },
+        "footer": "© 2026 Mohamed Aouel — Tous droits réservés",
     },
 }
 
@@ -202,23 +316,30 @@ def load_data():
 df_map, df_ts, df_sector, df_overlap = load_data()
 
 # ---------------------------------------------------------
-# TOP BAR: TITLE + LANGUAGE SWITCHER (EN / FR)
+# TOP BAR: CLEAN PILL LANGUAGE SWITCHER + BOTANICAL HERO
 # ---------------------------------------------------------
-head_col, lang_col = st.columns([5.2, 1])
+_, lang_col = st.columns([6.2, 1])
 with lang_col:
-    lang_choice = st.radio(
-        "Language / Langue",
+    lang_choice = st.segmented_control(
+        "Lang",
         options=["EN", "FR"],
-        format_func=lambda x: "🇬🇧 EN" if x == "EN" else "🇫🇷 FR",
-        horizontal=True,
+        default="EN",
+        selection_mode="single",
         label_visibility="collapsed",
-    )
+    ) or "EN"
 
 T = TEXT[lang_choice]
 
-with head_col:
-    st.title(T["title"])
-    st.caption(T["subtitle"])
+st.markdown(
+    f"""
+    <div class="hero-card">
+        <div class="hero-badge">{T['badge']}</div>
+        <div class="hero-title">{T['title']}</div>
+        <p class="hero-sub">{T['subtitle']}</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ---------------------------------------------------------
 # KPI RIBBON
@@ -242,7 +363,7 @@ st.write("")
 tab_map, tab_trends, tab_carbon = st.tabs(T["tabs"])
 
 # =========================================================
-# TAB 1: GLOBAL MAP + TOP 12 RANKING
+# TAB 1: INTERACTIVE 3D SPINNING EARTH + TOP 12 + SPOTLIGHT
 # =========================================================
 with tab_map:
     metric_keys = ["cumul", "y2024", "sov", "cfbl"]
@@ -253,37 +374,47 @@ with tab_map:
         "cfbl": "CFBL_2018",
     }
 
-    ctrl_col, info_col = st.columns([1.3, 2.7])
-    with ctrl_col:
+    c_ind, c_cam = st.columns([1.45, 1.55], vertical_alignment="bottom")
+    with c_ind:
         selected_key = st.selectbox(
             T["indicator_label"],
             options=metric_keys,
             format_func=lambda k: T["metrics"][k]["label"],
         )
+    with c_cam:
+        view_keys = list(T["views"].keys())
+        selected_view = st.segmented_control(
+            T["camera_label"],
+            options=view_keys,
+            default=view_keys[0],
+            format_func=lambda v: T["views"][v][0],
+            selection_mode="single",
+        ) or view_keys[0]
+
     meta = T["metrics"][selected_key]
     col_name = col_map[selected_key]
+    _, lon_center, lat_center = T["views"][selected_view]
 
-    with info_col:
-        st.success(meta["desc"])
+    st.caption(f"💡 {meta['desc']}  |  🖱️ *{T['globe_hint']}*")
 
     plot_df = df_map.dropna(subset=[col_name]).copy()
     plot_df = plot_df[plot_df[col_name] > 0]
 
-    map_col, rank_col = st.columns([2.2, 1])
+    globe_col, rank_col = st.columns([1.45, 1], vertical_alignment="center")
 
-    with map_col:
-        fig_map = px.choropleth(
+    with globe_col:
+        fig_globe = px.choropleth(
             plot_df,
             locations="ISO3",
             color=col_name,
             hover_name="Country",
             custom_data=["Green_Cumul_Best", "Green_2024_Best", "Sov_Share_Pct", "Data_Sources"],
             color_continuous_scale=meta["scale"],
-            projection="natural earth",
+            projection="orthographic",
         )
-        fig_map.update_traces(
-            marker_line_color="#B7CEBA",
-            marker_line_width=0.6,
+        fig_globe.update_traces(
+            marker_line_color="#52796F",
+            marker_line_width=0.65,
             hovertemplate=(
                 "<b>%{hovertext}</b><br>"
                 f"{meta['label']}: <b>%{{z:,.2f}}</b><br>"
@@ -293,31 +424,39 @@ with tab_map:
                 f"{T['hover_sources']}: %{{customdata[3]}}<extra></extra>"
             ),
         )
-        fig_map.update_geos(
+        fig_globe.update_geos(
+            projection_rotation=dict(lon=lon_center, lat=lat_center, roll=0),
             showframe=False,
             showcoastlines=True,
-            coastlinecolor="#84A98C",
-            coastlinewidth=0.6,
+            coastlinecolor="#40916C",
+            coastlinewidth=0.75,
             showocean=True,
-            oceancolor="#EDF4EE",
+            oceancolor="#DDF0EA",
             showland=True,
-            landcolor="#DDE8DF",
-            lataxis_range=[-55, 80],
+            landcolor="#E8F0EA",
+            showcountries=True,
+            countrycolor="#B7CEBA",
+            countrywidth=0.45,
+            showlakes=True,
+            lakecolor="#DDF0EA",
         )
-        fig_map.update_layout(
-            margin=dict(l=0, r=0, t=10, b=0),
-            height=480,
+        fig_globe.update_layout(
+            margin=dict(l=0, r=0, t=5, b=5),
+            height=530,
             paper_bgcolor="rgba(0,0,0,0)",
+            dragmode="pan",
             coloraxis_colorbar=dict(
                 title=meta["unit"],
                 thickness=12,
-                len=0.65,
-                x=0.01,
-                y=0.35,
+                len=0.58,
+                x=0.02,
+                y=0.5,
                 bgcolor="rgba(255,255,255,0.88)",
+                bordercolor="#C7DEC9",
+                borderwidth=1,
             ),
         )
-        st.plotly_chart(fig_map, use_container_width=True)
+        st.plotly_chart(fig_globe, use_container_width=True, config={"scrollZoom": True, "displayModeBar": False})
 
     with rank_col:
         top12 = plot_df.nlargest(12, col_name).sort_values(col_name, ascending=True)
@@ -333,15 +472,29 @@ with tab_map:
         )
         fig_bar.update_traces(textposition="outside", cliponaxis=False)
         fig_bar.update_layout(
-            height=480,
-            margin=dict(l=10, r=48, t=40, b=10),
+            height=510,
+            margin=dict(l=10, r=52, t=42, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             coloraxis_showscale=False,
             xaxis=dict(showgrid=True, gridcolor="#DCE8DD", title=""),
             yaxis=dict(title=""),
         )
-        st.plotly_chart(fig_bar, use_container_width=True)
+        st.plotly_chart(fig_bar, use_container_width=True, config={"displayModeBar": False})
+
+    # Interactive Country Spotlight Drawer
+    st.markdown("---")
+    countries_sorted = sorted(df_map["Country"].dropna().unique())
+    default_idx = countries_sorted.index("France") if "France" in countries_sorted else 0
+    chosen_country = st.selectbox(T["spotlight_label"], options=countries_sorted, index=default_idx)
+    row = df_map[df_map["Country"] == chosen_country].iloc[0]
+
+    s1, s2, s3, s4, s5 = st.columns(5)
+    s1.metric(T["spot_cumul"], f"${row['Green_Cumul_Best']:,.2f}B" if pd.notna(row["Green_Cumul_Best"]) else "N/A")
+    s2.metric(T["spot_2024"], f"${row['Green_2024_Best']:,.2f}B" if pd.notna(row["Green_2024_Best"]) else "N/A")
+    s3.metric(T["spot_sov"], f"{row['Sov_Share_Pct']:.1f}%" if pd.notna(row["Sov_Share_Pct"]) else "N/A")
+    s4.metric(T["spot_cbi"], f"${row['CBI_USD_B']:,.2f}B" if pd.notna(row["CBI_USD_B"]) else "N/A")
+    s5.metric(T["spot_cfbl"], f"{row['CFBL_2018']:,.1f}" if pd.notna(row["CFBL_2018"]) else "N/A")
 
 # =========================================================
 # TAB 2: HISTORICAL GROWTH & SECTORS
@@ -374,7 +527,7 @@ with tab_trends:
             labels={"Green_Issuance_USD_B": T["ts_y"], "Group": T["ts_issuer"]},
         )
         fig_area.update_layout(
-            height=430,
+            height=440,
             margin=dict(l=10, r=10, t=15, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
@@ -399,7 +552,7 @@ with tab_trends:
         )
         fig_sec.update_traces(textposition="outside", cliponaxis=False)
         fig_sec.update_layout(
-            height=430,
+            height=440,
             margin=dict(l=10, r=58, t=15, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
@@ -444,15 +597,10 @@ with tab_carbon:
         cols = list(T["table_cols"].keys())
         renamed = df_map[cols].sort_values("Green_Cumul_Best", ascending=False).rename(columns=T["table_cols"])
         st.dataframe(renamed, use_container_width=True, hide_index=True)
-        # ---------------------------------------------------------
-# PIED DE PAGE / FOOTER COPYRIGHT
-# ---------------------------------------------------------
-footer_text = (
-    "© 2026 Mohamed Aouel — Tous droits réservés"
-    if lang_choice == "FR"
-    else "© 2026 Mohamed Aouel — All rights reserved"
-)
 
+# ---------------------------------------------------------
+# FOOTER COPYRIGHT
+# ---------------------------------------------------------
 st.markdown(
     f"""
     <div style="
@@ -464,9 +612,8 @@ st.markdown(
         color: #52796F;
         letter-spacing: 0.02em;
     ">
-        {footer_text}
+        {T['footer']}
     </div>
     """,
     unsafe_allow_html=True,
 )
-
