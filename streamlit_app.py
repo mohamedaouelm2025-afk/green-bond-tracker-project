@@ -444,3 +444,29 @@ with tab_carbon:
         cols = list(T["table_cols"].keys())
         renamed = df_map[cols].sort_values("Green_Cumul_Best", ascending=False).rename(columns=T["table_cols"])
         st.dataframe(renamed, use_container_width=True, hide_index=True)
+        # ---------------------------------------------------------
+# PIED DE PAGE / FOOTER COPYRIGHT
+# ---------------------------------------------------------
+footer_text = (
+    "© 2026 Mohamed Aouel — Tous droits réservés"
+    if lang_choice == "FR"
+    else "© 2026 Mohamed Aouel — All rights reserved"
+)
+
+st.markdown(
+    f"""
+    <div style="
+        margin-top: 2.5rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid #C7DEC9;
+        text-align: center;
+        font-size: 0.78rem;
+        color: #52796F;
+        letter-spacing: 0.02em;
+    ">
+        {footer_text}
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
